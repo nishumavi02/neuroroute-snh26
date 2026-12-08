@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kb-01",
+    "title": "NeuroRoute Architecture Specification",
+    "category": "architecture",
+    "content": "NeuroRoute uses a six-stage adaptive pipeline: Input -> Complexity Estimator -> Model/Tool Graph Generation -> Execution -> Confidence Check -> Escalation or Termination. Simple queries use a lightweight model or semantic vector cache, moderate domain queries trigger Retrieval-Augmented Generation (RAG), and high-risk or low-confidence responses automatically escalate to a frontier reasoning verifier."
+  },
+  {
+    "id": "kb-02",
+    "title": "SNH'26 Hackathon Submission Guidelines",
+    "category": "hackathon",
+    "content": "SpectoV National Hackathon (SNH'26) Track 1 is Artificial Intelligence. Challenge 02SNH-AI-02 (NeuroRoute) requires at least 3 computational components or models, dynamic routing, confidence estimation, cost and latency tracking, automatic escalation, and measurable improvement over a fixed pipeline. Final submission deadline is 8 December 2026 end of day at snh.hiringspectov.com/submission."
+  },
+  {
+    "id": "kb-03",
+    "title": "HTTP Status Codes and API Troubleshooting",
+    "category": "cloud-ops",
+    "content": "HTTP 429 Too Many Requests indicates API rate-limit throttling; implement exponential backoff with jitter and request routing across backup endpoints. HTTP 502 Bad Gateway means an upstream proxy received an invalid response from an application server. HTTP 503 Service Unavailable occurs during overload or maintenance windows."
+  },
+  {
+    "id": "kb-04",
+    "title": "Kubernetes Pod CrashLoopBackOff Playbook",
+    "category": "cloud-ops",
+    "content": "CrashLoopBackOff in Kubernetes means a container starts, crashes repeatedly, and kubelet waits with exponential backoff up to 5 minutes. Common root causes are missing environment variables, OOMKilled exit code 137 due to tight memory limits, failing liveness probes, or invalid entrypoint commands. Inspect logs using kubectl logs --previous."
+  },
+  {
+    "id": "kb-05",
+    "title": "Vector Databases and Semantic Caching",
+    "category": "ai-systems",
+    "content": "A semantic cache stores embeddings of prior queries alongside verified responses. When a new prompt arrives, cosine similarity is measured against cached vectors. If similarity exceeds the configured threshold (typically 0.84 to 0.90), the cached response is returned in under 25 milliseconds with zero LLM token consumption."
+  },
+  {
+    "id": "kb-06",
+    "title": "Model Cascading vs Router Classification",
+    "category": "ai-systems",
+    "content": "Router classification predicts task complexity before inference to choose a small, medium, or large model upfront. Model cascading executes a cheap model first and inspects output confidence; if confidence falls below threshold, it escalates to a stronger verifier model. Combining pre-routing with cascading minimizes both average latency and error rate."
+  },
+  {
+    "id": "kb-07",
+    "title": "Python Asyncio and FastAPI Performance Tuning",
+    "category": "engineering",
+    "content": "In FastAPI services, avoid blocking the asyncio event loop with synchronous network calls or CPU-heavy loops. Use async HTTP clients, offload CPU-bound embedding or AST tasks to worker threads, enable connection pooling, and set per-request timeouts to maintain p95 latency SLAs under load."
+  },
+  {
+    "id": "kb-08",
+    "title": "LLM Guardrails and Hallucination Mitigation",
+    "category": "ai-safety",
+    "content": "To reduce hallucinations in production AI pipelines, combine Retrieval-Augmented Generation (RAG) with source grounding, require numeric calculations to run through deterministic calculator or code tools rather than next-token prediction, and invoke an independent verifier model for high-stakes medical, legal, financial, or security decisions."
+  }
+]
