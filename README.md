@@ -68,3 +68,12 @@ Copy-Item .env.example .env
 # 4. Launch the interactive dashboard
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
 ```
+
+---
+
+## Author & Links
+
+* **Author:** Nishu Mavi (`csds23029@glbitm.ac.in`)
+* **Challenge:** SNH'26 Track 1 (Artificial Intelligence) — `02SNH-AI-02`
+* **Demo Video:** [Watch Demo on Google Drive](https://drive.google.com/file/d/1zmV0XutiSHXbm_MxnwjGXYu1DakybUck/view?usp=sharing)
+* **Presentation Deck:** [`docs/NeuroRoute_SNH26_Presentation.pptx`](docs/NeuroRoute_SNH26_Presentation.pptx)

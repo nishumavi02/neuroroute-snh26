@@ -181,7 +181,7 @@ def build_deck() -> Path:
     p3.font.size = Pt(15)
     p3.font.color.rgb = RGBColor(203, 213, 225)
 
-    # Participant info card (editable placeholders)
+    # Author & registration metadata card
     info = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(4.55), Inches(11.7), Inches(2.05))
     info.adjustments[0] = 0.05
     info.fill.solid()
@@ -195,7 +195,7 @@ def build_deck() -> Path:
     fields = [
         ("Challenge ID: ", "02SNH-AI-02  |  Track: Artificial Intelligence (Track 1)"),
         ("Author: ", "Nishu Mavi"),
-        ("Contact / Registration Email: ", "nishumavi02@gmail.com"),
+        ("Registered Email: ", "csds23029@glbitm.ac.in"),
         ("Measured Impact: ", f"{cost_red}% Lower Cost  ·  {token_red}% Fewer Tokens  ·  {speedup}x Faster Average Latency"),
     ]
     for idx, (k, v) in enumerate(fields):
@@ -561,14 +561,18 @@ def build_deck() -> Path:
     ftf.margin_left = Inches(0.35)
     ftf.margin_top = Inches(0.22)
     fp1 = ftf.paragraphs[0]
-    fp1.text = "Project Artifacts & Verification Summary"
+    fp1.text = "Project Links & Repository"
     fp1.font.size = Pt(15)
     fp1.font.bold = True
     fp1.font.color.rgb = WHITE
     fp2 = ftf.add_paragraph()
-    fp2.text = "Repository: neuroroute-snh26  |  Entrypoint: app.py (Streamlit Studio)  |  Benchmark: benchmark.py (21-Query Suite)"
-    fp2.font.size = Pt(13)
+    fp2.text = "GitHub: https://github.com/nishumavi02/neuroroute-snh26"
+    fp2.font.size = Pt(12)
     fp2.font.color.rgb = RGBColor(147, 197, 253)
+    fp3 = ftf.add_paragraph()
+    fp3.text = "Demo Video: https://drive.google.com/file/d/1zmV0XutiSHXbm_MxnwjGXYu1DakybUck/view?usp=sharing"
+    fp3.font.size = Pt(12)
+    fp3.font.color.rgb = RGBColor(147, 197, 253)
 
     OUT_PPT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT_PPT)
